@@ -1,0 +1,13 @@
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR --export LESS_TERMCAP_mb:\x1b\x5b1\x3b31m
+SETUVAR --export LESS_TERMCAP_md:\x1b\x5b1\x3b34m
+SETUVAR --export LESS_TERMCAP_me:\x1b\x5b0m
+SETUVAR --export LESS_TERMCAP_se:\x1b\x5b0m
+SETUVAR --export LESS_TERMCAP_so:\x1b\x5b1\x3b33m
+SETUVAR --export LESS_TERMCAP_ue:\x1b\x5b0m
+SETUVAR --export LESS_TERMCAP_us:\x1b\x5b1\x3b36m
+SETUVAR --export MANPAGER:less\x20\x2dR
+SETUVAR --export WINAPPS_SRC_DIR:/home/v/\x2elocal/share
+SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/home/v/\x2eopencode/bin
