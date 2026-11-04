@@ -1,0 +1,12 @@
+# Ignore everything...
+*
+
+# ...except these
+!.gitignore
+!README.md
+!init.el
+!early-init.el
+!lisp/
+!lisp/**
+!snippets/
+!snippets/**
