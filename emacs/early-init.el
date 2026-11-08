@@ -3,7 +3,7 @@
 (setq package-enable-at-startup nil)
 (setq auto-save-list-file-prefix "~/.cache/emacs/auto-save-list/.saves-")
 (startup-redirect-eln-cache "~/.cache/emacs/eln-cache/")
-(setq auto-save-default nil)   
+(setq auto-save-default t)
 
 (setq gc-cons-threshold most-positive-fixnum)
 (setq read-process-output-max (* 1024 1024))
@@ -34,3 +34,6 @@
                   file-name-handler-alist my/file-name-handler-alist)
             (message "Emacs ready in %s with %d GCs."
                      (emacs-init-time) gcs-done)))
+
+(setq gc-cons-threshold most-positive-fixnum
+      gc-cons-percentage 0.6)
