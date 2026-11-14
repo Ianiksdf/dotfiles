@@ -26,8 +26,6 @@
       (message "Auto save is on.")
     (message "Autosave is off.")))
 
-
-
 (defun org-agenda-current-week ()
   "Afișează taskurile doar pentru săptămâna curentă."
   (interactive)
@@ -46,8 +44,6 @@
                                     display-buffer-alist))
         (org-agenda-window-setup 'only-window))
     (org-agenda)))
-
-
 
 (defun my-org-agenda-back-to-dispatcher ()
   "Return back to agenda commands"
@@ -69,9 +65,6 @@
 (with-eval-after-load 'org-agenda
   (define-key org-agenda-mode-map (kbd "C-c r") #'my/org-agenda-toggle-repeats)
   (define-key org-agenda-mode-map (kbd "C-c w") #'org-agenda-current-week))
-
-
-
 
 (provide 'my-funcs)
 ;;; my-funcs.el ends here -*- lexical-binding: t; -*-

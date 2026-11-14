@@ -134,6 +134,7 @@
 
 (use-package treemacs-nerd-icons
   :straight t
+  :defer t
   :config (treemacs-load-theme "nerd-icons"))
 
 

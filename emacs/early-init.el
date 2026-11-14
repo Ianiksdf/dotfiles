@@ -1,4 +1,22 @@
-;;; early-init.el -*- lexical-binding: t -*-
+;;; my-early-init.el --- Setup for emacs configurations. -*- lexical-binding: t; -*-
+;;
+;; Copyleft (CL) I dont care )))
+;;
+;; Made by: Brinza Ionut Cristian
+;; https://github.com/Ianiksdf/Emacs-Dotfiles
+;;
+;; ____________________________________________________________
+;;
+;;; Commentary:
+;;  Early Init for Emacs config
+;; _____________________________________________________________
+;;
+;;; Code:
+;;
+;;  ▄▄▄▄ ▄▄▄▄▄▄ ▄▄▄▄   ▄▄▄  ▄▄  ▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄▄▄
+;; ███▄▄   ██   ██▄█▄ ██▀██ ██ ██ ▄▄ ██▄██   ██
+;; ▄▄██▀   ██   ██ ██ ██▀██ ██ ▀███▀ ██ ██   ██
+
 
 (setq package-enable-at-startup nil)
 (setq auto-save-list-file-prefix "~/.cache/emacs/auto-save-list/.saves-")
@@ -37,3 +55,5 @@
 
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.6)
+
+;;; early-init.el ends here
