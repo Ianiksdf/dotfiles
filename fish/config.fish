@@ -104,29 +104,7 @@ abbr mkdir 'mkdir -p'
 set -g fish_greeting
 
 
-function vi
-    kitty @ set-spacing padding=0 margin=0
-    
-    command nvim $argv
 
-    kitty @ set-spacing padding=24 margin=0
-end
-
-#function tmux
-#    kitty @ set-spacing padding=0 margin=0
-    
-#    command tmux $argv
-
-#    kitty @ set-spacing padding=0 margin=24
-#end
-
-function opencode
-    kitty @ set-spacing padding=0 margin=0
-    
-    command opencode $argv
-
-    kitty @ set-spacing padding=24 margin=0
-end
 
 # opencode
 fish_add_path /home/v/.opencode/bin

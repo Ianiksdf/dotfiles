@@ -28,7 +28,6 @@
     (consult-dir)))
 
 
-
 (defun org-scaffolding ()
   "Acces specific org directorys"
   (interactive)

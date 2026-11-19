@@ -20,7 +20,6 @@
 (use-package nerd-icons
   :straight t)
 
-
 (use-package doom-themes
   :straight t
   :config
@@ -119,8 +118,6 @@
                      (bookmarks . 6)
                      (quit . 1))))
 
-
-
 ;; ───────────────── Costume Functions (Options) ──────────────────
 (with-eval-after-load 'doom-dashboard
   (defun doom-dashboard-insert-project-shortmenu (&rest _)
@@ -207,7 +204,6 @@
   (when doom-dashboard-set-widget-binding
     (insert (propertize (substitute-command-keys "\\[org-scaffolding]")
                         'face 'doom-dashboard-bindings-face))))
-
 
 (defun dashboard-insert-manage-org (list-size)
   (when dashboard-display-icons-p

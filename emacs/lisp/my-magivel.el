@@ -34,6 +34,10 @@
   (evil-set-leader 'normal (kbd "SPC"))
   (evil-set-leader 'visual (kbd "SPC"))
 
+  ;; Unsorted
+  (define-key dired-mode-map (kbd "C-j") 'dired-next-line)
+  (define-key dired-mode-map (kbd "C-k") 'dired-previous-line)
+
   ;; Searchs
   (evil-define-key 'normal 'global (kbd "<leader> s g") 'consult-grep)
   (evil-define-key 'normal 'global (kbd "<leader> s G") 'consult-git-grep)
@@ -58,7 +62,7 @@
 
   ;; File explorer
   (evil-define-key 'normal 'global (kbd "<leader> E") 'treemacs)
-  (evil-define-key 'normal 'global (kbd "<leader> e a") 'treemacs-add-project)
+  (evil-define-key 'normal 'global (kbd "<leader> e a") 'treemacs-add-project-to-workspace)
   (evil-define-key 'normal 'global (kbd "<leader> d") 'dired-jump)
 
   ;; Project

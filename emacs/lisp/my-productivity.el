@@ -25,7 +25,6 @@
 (add-to-list 'auto-mode-alist '("\\.docx?\\'" . doc-view-mode))
 (add-to-list 'auto-mode-alist '("\\.odt\\'" . doc-view-mode))
 
-
 (use-package smartparens
   :straight t
   :config
@@ -54,6 +53,38 @@
 
   (add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode -1)))
   (add-hook 'pdf-view-mode-hook #'pdf-view-midnight-minor-mode))
+
+(defun pdf-view-book-mode-toggle ()
+  "Commutes between .pdf styles."
+  (interactive)
+  (if (one-window-p)
+      (progn
+        (pdf-view-fit-page-to-window)
+        (split-window-right)
+        (other-window 1)
+        (pdf-view-next-page 1)
+        (pdf-view-fit-page-to-window)
+        (other-window -1)
+        (message "Book style activated."))
+    (delete-other-windows)
+    (pdf-view-fit-page-to-window)
+    (message "Book style deactivated.")))
+
+(defun pdf-view-book-next-page ()
+  "Avansează cu 2 pagini în ambele ferestre."
+  (interactive)
+  (pdf-view-next-page 2)
+  (other-window 1)
+  (pdf-view-next-page 2)
+  (other-window -1))
+
+(defun pdf-view-book-prev-page ()
+  "Revine cu 2 pagini în ambele ferestre."
+  (interactive)
+  (pdf-view-previous-page 2)
+  (other-window 1)
+  (pdf-view-previous-page 2)
+  (other-window -1))
 
 (use-package nov
   :ensure t
@@ -96,7 +127,6 @@
   (setq projectile-auto-discover nil)
   :hook (after-init . projectile-mode))
 
-
 (use-package undo-fu
   :straight t)
 
@@ -129,19 +159,22 @@
   (treemacs-filewatch-mode 1)
   (treemacs-follow-mode -1)
   :bind
-  (("C-c t" . treemacs)))
-
+  (:map global-map
+        ("C-c t t" . treemacs)
+        ("C-c t a" . treemacs-add-project-to-workspace)
+        ("C-c t d" . treemacs-remove-project-from-workspace)
+        ("C-c t f" . treemacs-find-file)
+        ("C-c t s" . treemacs-select-window)
+        ("C-c t r" . treemacs-refresh)
+        ("C-c t w" . treemacs-switch-workspace)))
 
 (use-package treemacs-nerd-icons
   :straight t
-  :defer t
   :config (treemacs-load-theme "nerd-icons"))
-
 
 (use-package treemacs-evil
   :straight t
   :after (treemacs evil))
-
 
 (use-package treemacs-projectile
   :straight t
@@ -188,21 +221,27 @@
   :hook
   (org-mode . org-modern-mode)
   :config
-  (setq org-modern-star '("◉" "○" "✸" "✿"))  ; bullets frumoase
-  (setq org-modern-list '((?- . "•") (?+ . "◦") (?* . "◆")))
-  (setq org-modern-table nil)
-  (setq org-modern-list '((?+ . "◦") (?- . "–") (?* . "•")))
-  (setq org-modern-checkbox '((?X . "☑") (?- . "☐") (?\s . "☐"))))
+  (setq org-modern-star '("◉" "○" "✸" "✿"))
+  (setq org-modern-list '((?- . "•")
+                          (?+ . "◦")
+                          (?* . "◆")))
 
-;; (use-package org-fragtog
-;;   :hook (org-mode . org-fragtog-mode))
+  (setq org-modern-table nil)
+
+  (setq org-modern-list '((?+ . "◦")
+                          (?- . "–")
+                          (?* . "•")))
+
+  (setq org-modern-checkbox '((?X . "\uf14a")
+                              (?- . "\uf146")
+                              (?\s . "\uf096"))))
 
 (use-package org-contrib
   :straight t
   :after org)
 
 (use-package focus
-  :straight t) 
+  :straight t)
 
 (use-package evil-org
   :straight t

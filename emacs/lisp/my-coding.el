@@ -154,7 +154,6 @@
   (define-key corfu-map (kbd "TAB") #'corfu-insert)
   (define-key corfu-map (kbd "<tab>") #'corfu-insert))
 
-
 ;; _____________________________________________________________
 ;;
 ;;  ▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄▄  ▄▄▄▄ ▄▄ ▄▄ ▄▄▄▄▄ ▄▄▄▄
@@ -180,7 +179,6 @@
 (use-package flycheck-package
   :straight t
   :hook (emacs-lisp-mode . flycheck-package-setup))
-
 
 (provide 'my-coding)
 ;;; my-coding.el ends here -*- lexical-binding: t; -*-
