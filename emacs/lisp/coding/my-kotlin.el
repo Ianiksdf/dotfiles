@@ -9,17 +9,6 @@
   ;; Asigură-te că calea către debug adapter este setată corect
   (setq lsp-kotlin-debug-adapter-path (or (executable-find "kotlin-debug-adapter") "")))
 
-(use-package company
-  :ensure t
-  :init
-  (global-company-mode)
-  :custom
-  (company-idle-delay 0)
-  (company-echo-delay 0)
-  (company-minimum-prefix-length 1)
-  :bind
-  ([(control return)] . company-complete))
-
 (use-package lsp-mode
   :ensure t
   :commands lsp

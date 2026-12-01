@@ -99,25 +99,6 @@
   :config
   (beacon-mode 1))
 
-(use-package vterm-toggle
-  :straight t
-  :after vterm
-  :config
-  (setq vterm-toggle-fullscreen-p nil
-        vterm-toggle-scope 'project)
-
-
-  (add-to-list 'display-buffer-alist
-               '((lambda (buf-name _) (string-match-p "vterm" buf-name))
-                 (display-buffer-reuse-window display-buffer-at-bottom)
-                 (window-height . 0.3))))
-
-(add-hook 'vterm-mode-hook
-          (lambda ()
-            (set (make-local-variable 'buffer-face-mode-face)
-                 '(:family "CaskaydiaCove Nerd Font Mono"))
-            (buffer-face-mode t)))
-
 ;; _____________________________________________________________
 ;;
 ;; ▄▄   ▄▄  ▄▄▄  ▄▄▄▄  ▄▄ ▄▄ ▄▄▄▄   ▄▄▄  ▄▄   ▄▄ ▄▄  ▄▄

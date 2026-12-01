@@ -17,7 +17,6 @@
 ;; ██▄▄██▄ ██▄▄  ██▀██ ██▀██ ██ ███▄██ ██ ▄▄     ██  ██▀██ ██▀██ ██    ███▄▄
 ;; ██   ██ ██▄▄▄ ██▀██ ████▀ ██ ██ ▀██ ▀███▀     ██  ▀███▀ ▀███▀ ██▄▄▄ ▄▄██▀
 
-;; Asociază diverse formate de documente cu doc-view-mode
 (add-to-list 'auto-mode-alist '("\\.pdf\\'" . doc-view-mode))
 (add-to-list 'auto-mode-alist '("\\.djvu\\'" . doc-view-mode))
 (add-to-list 'auto-mode-alist '("\\.epub\\'" . doc-view-mode))
@@ -54,37 +53,19 @@
   (add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode -1)))
   (add-hook 'pdf-view-mode-hook #'pdf-view-midnight-minor-mode))
 
-(defun pdf-view-book-mode-toggle ()
-  "Commutes between .pdf styles."
-  (interactive)
-  (if (one-window-p)
-      (progn
-        (pdf-view-fit-page-to-window)
-        (split-window-right)
-        (other-window 1)
-        (pdf-view-next-page 1)
-        (pdf-view-fit-page-to-window)
-        (other-window -1)
-        (message "Book style activated."))
-    (delete-other-windows)
-    (pdf-view-fit-page-to-window)
-    (message "Book style deactivated.")))
 
-(defun pdf-view-book-next-page ()
-  "Avansează cu 2 pagini în ambele ferestre."
-  (interactive)
-  (pdf-view-next-page 2)
-  (other-window 1)
-  (pdf-view-next-page 2)
-  (other-window -1))
+(defun PDF-book-layout ()
+  "Makes pdf formats in a book layout."
+  (interactive))
 
-(defun pdf-view-book-prev-page ()
-  "Revine cu 2 pagini în ambele ferestre."
-  (interactive)
-  (pdf-view-previous-page 2)
-  (other-window 1)
-  (pdf-view-previous-page 2)
-  (other-window -1))
+(defun PDF-book-layout-next-page ()
+  "Turns next page of book layout."
+  (interactive))
+
+(defun PDF-book-layout-previos-page ()
+  "Turns previos page of book layout."
+  (interactive))
+
 
 (use-package nov
   :ensure t
@@ -161,7 +142,7 @@
   :bind
   (:map global-map
         ("C-c t t" . treemacs)
-        ("C-c t a" . treemacs-add-project-to-workspace)
+        ("C-c t a" . treemacs-add-project)
         ("C-c t d" . treemacs-remove-project-from-workspace)
         ("C-c t f" . treemacs-find-file)
         ("C-c t s" . treemacs-select-window)

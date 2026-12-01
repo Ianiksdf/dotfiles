@@ -102,7 +102,5 @@
 (use-package consult-dir
   :straight t)
 
-
-
 (provide 'my-navigator)
 ;;; my-navigator.el ends here -*- lexical-binding: t; -*-

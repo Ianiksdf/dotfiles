@@ -19,19 +19,14 @@
 
 (push '(fullscreen . maximized) default-frame-alist)
 (setq persp-auto-resume-time -1)
-(setq inhibit-startup-message t)
 (add-to-list 'default-frame-alist '(font . "DejaVu Sans Mono-12"))
 (setq use-package-compute-statistics t)
-(setq frame-inhibit-implied-resize t)
 (xterm-mouse-mode 1)
+(setq frame-resize-pixelwise t)
 
 ;; Emasc Default settings
-(scroll-bar-mode -1)
-(tool-bar-mode -1)
 (tooltip-mode -1)
-(menu-bar-mode -1)
 (display-battery-mode t)
-(global-display-line-numbers-mode 'relative)
 (setq display-time-day-and-date t)
 (display-time-mode 1)
 (pixel-scroll-precision-mode 1)
@@ -73,18 +68,12 @@
   :config
   (better-jumper-mode 1))
 
-(use-package general
-  :config
-  (general-define-key
-   "C-c f" 'find-file))
-
 (use-package focus
   :straight t)
 
-(use-package gcmh
-  :config
-  (gcmh-mode 1))
-
+;; (use-package gcmh
+;; :config
+;; (gcmh-mode 1))
 
 (use-package marginalia
   :straight t
